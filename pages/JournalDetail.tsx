@@ -1,13 +1,12 @@
 
 import React, { useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ARTICLES } from '../constants';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const JournalDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { lang, t } = useLanguage();
-  const navigate = useNavigate();
   const article = ARTICLES.find(a => a.id === id);
 
   useEffect(() => {
